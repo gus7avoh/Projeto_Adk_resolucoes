@@ -1,32 +1,34 @@
-# Minha Jornada com Agentes de IA: Projeto de Análise de Resoluções na Arsae-MG
+# Análise de Resoluções com Agentes de IA
 
-**Autor:** Gustavo Henrique Alves Maciel  
-**Data do Relato:** Março de 2026
+Sistema multiagente que analisa resoluções e outros documentos regulatórios da **Arsae-MG**, a agência que regula os serviços de água e esgoto em Minas Gerais. O objetivo é identificar problemas no texto e gerar relatórios que apoiem a revisão das normas.
 
-## Visão Geral
-Este projeto foi desenvolvido durante minha trajetória na **Arsae-MG**, com o objetivo de automatizar a fiscalização de resoluções e normativas. A agência produz um alto volume de documentos que orientam os serviços de água e esgoto, e garantir que uma nova norma não entre em conflito com as anteriores é um desafio técnico e jurídico considerável.
+## Sobre o Projeto
 
-## O Desafio
-O processo de construção desses documentos é complexo. Era necessário garantir que as novas normativas seguissem o conjunto de normas já existentes, eliminando:
-* **Contradições** entre documentos.
-* **Ambiguidades** no texto.
-* **Erros gramaticais** que pudessem causar interpretações equivocadas.
+A Arsae-MG produz um alto volume de documentos que orientam os serviços de água e esgoto. Uma nova norma precisa ser clara, bem escrita e coerente com as que já existem, e conferir tudo isso manualmente é um trabalho demorado.
 
-Fui responsável por desenvolver um sistema de **Agentes de Inteligência Artificial** para atuar como uma camada de fiscalização automatizada.
+O projeto foi pensado para analisar tanto as **regulações oficiais já publicadas** quanto as **que ainda seriam desenvolvidas** pela agência, em busca de:
 
-## Ferramentas e Estrutura
-Em junho de 2025, o ecossistema de agentes ainda estava amadurecendo. Após pesquisar diversos frameworks, optei pelo **Google ADK (Agent Development Kit)**, devido à sua documentação robusta e integração com o ecossistema Google.
+* **Contradições:** trechos que entram em conflito dentro de um documento ou entre documentos.
+* **Ambiguidades:** trechos que permitem mais de uma interpretação.
+* **Erros ortográficos e gramaticais:** falhas de escrita que prejudicam a leitura ou o sentido da norma.
 
-### Arquitetura do Sistema
-A estrutura foi desenhada para ser modular, composta por:
-1.  **Ingestão:** Estruturas para recebimento de documentos.
-2.  **Pré-processamento:** Conversão de arquivos para formatos interpretáveis.
-3.  **Interface:** Saída estruturada para o usuário final.
-4.  **Enxame de Agentes (Multi-Agent System):**
-    * **Agente de Contradição:** Focado em encontrar conflitos normativos.
-    * **Agente de Ambiguidade:** Identifica trechos com múltiplas interpretações.
-    * **Agente de Revisão:** Focado em ortografia e gramática.
-    * **Agente Controlador (Manager):** Responsável por orquestrar o fluxo, validar o formato da saída e unificar a resposta final.
+Ao final, os resultados são reunidos em um **relatório** em JSON, com os trechos problemáticos, sua localização no documento, uma explicação e, nos casos de ambiguidade e ortografia, sugestões de correção.
+
+## Como Funciona
+
+1. Os PDFs são lidos de uma pasta e convertidos para um formato que os agentes conseguem interpretar.
+2. Parágrafos com texto riscado são descartados da análise.
+3. Cada agente especializado analisa o conteúdo e procura um tipo de problema.
+4. O agente gerente coordena o processo, valida as análises e reúne tudo na resposta final.
+
+| Agente | Responsabilidade |
+| --- | --- |
+| Contradição | Encontrar conflitos entre normas |
+| Ambiguidade | Apontar trechos com múltiplas interpretações e sugerir reescritas |
+| Ortografia | Revisar ortografia e gramática |
+| Gerente (`Adm_agentes`) | Orquestrar os agentes, validar os resultados e montar o relatório |
+
+O MVP executa os agentes de contradição, ambiguidade e gerente. O de ortografia faz parte da segunda versão, que não foi concluída.
 
 ## Tecnologias
 
@@ -100,6 +102,8 @@ Apesar do sucesso inicial e do feedback positivo dos superiores, a escala do pro
 Após cerca de 3 meses desenvolvendo esse projeto e alguns outros em paralelo, cheguei à conclusão de que seria melhor tentar outra abordagem e decidi migrar para o n8n, que era outra ferramenta que estava muito bem no mercado.
 Essa experiência em meados de junho de 2025 foi o meu primeiro projeto com inteligência artificial. Infelizmente não consegui finalizar a entrega da melhor forma, muito pela falta de uma ferramenta adequada para o que eu precisava fazer, porém consegui aprender muito sobre o desenvolvimento de sistemas como esse. Hoje, com ferramentas mais adequadas como o LangGraph, tenho certeza que conseguiria desenvolver o sistema de uma forma muito mais eficiente.
 
-## Contato
+## Autor
+
+**Gustavo Henrique Alves Maciel**, projeto iniciado em junho de 2025 e relato escrito em março de 2026.
 
 [GitHub](https://github.com/gus7avoh) · [LinkedIn](https://www.linkedin.com/in/gustavoham/)
